@@ -8,7 +8,7 @@
       help2: 'For a river, press “Next point” to travel down the river. The small stream slowly becomes a wide river.',
       help3: 'On the map, the arrow keys move you about 50 km at a time. With Shift, about 10 km. The sound changes with the land: wind in the mountains, water near a river, waves by the sea.',
       help4: 'On a phone, use the buttons under the map to go north, south, east or west. On the map, Space tells you where you are. Enter opens the nearest place. Escape stops the sound.',
-      help5: 'Use headphones if you can. Places in the west sound more to the left, and places in the east more to the right.',
+      help5: 'Use headphones if you can. Places in the west sound more to the left, and places in the east more to the right. If you hear nothing, open this page in Chrome, Edge, Firefox or Safari. Browsers inside other apps may stay silent.',
       soundOn: 'Sound: on', soundOff: 'Sound: off', volume: 'Volume', speak: 'Read aloud (if you do not use a screen reader)', soundbox: 'Sound', zoombox: 'Map size',
       mapTitle: 'Explore the map', mapKeys: 'Arrow keys move. Space: where am I. Enter: open the nearest place. Escape: stop the sound.',
       north: 'Go north', south: 'Go south', east: 'Go east', west: 'Go west', whereami: 'Where am I?', movebox: 'Move on the map',
@@ -17,7 +17,7 @@
       political: 'India political map', ask: 'Ask a question or report a problem', more: 'More tools',
       approx: 'The outlines of the physical divisions, and the lines of the mountains and the Kerala rivers, are approximate. Heights while moving are averages for an area of about 20 km.',
       height: m => `height about ${m} metres`, outside: 'Outside India', near: n => `Near ${n}`, source: 'The river starts here', mouth: 'The river ends here', joins: (a, b) => `${a} joins ${b} here`, point: (i, n) => `Point ${i} of ${n}`,
-      edge: 'Edge of the map', arabian: 'Arabian Sea', bengal: 'Bay of Bengal', ocean: 'Indian Ocean', noVoice: 'This device has no voice for this language.',
+      blocked: 'The browser is holding the sound back. Press any button once more.', edge: 'Edge of the map', arabian: 'Arabian Sea', bengal: 'Bay of Bengal', ocean: 'Indian Ocean', noVoice: 'This device has no voice for this language.',
     },
     ml: {
       title: 'ഇന്ത്യ: ഭൂപ്രകൃതി മാപ്പ്', tagline: 'നദികൾ, പർവ്വതങ്ങൾ, സമതലങ്ങൾ, തീരങ്ങൾ, പ്രകൃതിയുടെ ശബ്ദങ്ങളോടെ. 7 മുതൽ 10 വരെ ക്ലാസുകൾക്ക്.', skip: 'സ്ഥലങ്ങളുടെ പട്ടികയിലേക്ക് പോകാം',
@@ -26,7 +26,7 @@
       help2: 'നദിയാണെങ്കിൽ “അടുത്ത സ്ഥലം” അമർത്തി നദിയോടൊപ്പം താഴേക്ക് യാത്ര ചെയ്യാം. ചെറിയ അരുവി പതുക്കെ വലിയ നദിയാകുന്നത് കേൾക്കാം.',
       help3: 'മാപ്പിൽ ആരോ കീ അമർത്തിയാൽ ഏകദേശം 50 കിലോമീറ്റർ വീതം നീങ്ങും. Shift കൂടി അമർത്തിയാൽ 10 കിലോമീറ്റർ വീതം. സ്ഥലത്തിനനുസരിച്ച് ശബ്ദം മാറും: മലയിൽ കാറ്റ്, നദിക്കടുത്ത് വെള്ളം, കടൽത്തീരത്ത് തിര.',
       help4: 'ഫോണിൽ, മാപ്പിന് താഴെയുള്ള ദിശാ ബട്ടണുകൾ ഉപയോഗിച്ച് നീങ്ങാം. മാപ്പിൽ Space അമർത്തിയാൽ എവിടെയാണെന്ന് പറയും. Enter അമർത്തിയാൽ അടുത്തുള്ള സ്ഥലം തുറക്കും. Escape അമർത്തിയാൽ ശബ്ദം നിൽക്കും.',
-      help5: 'കഴിയുമെങ്കിൽ ഹെഡ്ഫോൺ ഉപയോഗിക്കുക. പടിഞ്ഞാറുള്ള സ്ഥലങ്ങളുടെ ശബ്ദം കൂടുതൽ ഇടത്തും കിഴക്കുള്ളവയുടേത് കൂടുതൽ വലത്തും കേൾക്കും.',
+      help5: 'കഴിയുമെങ്കിൽ ഹെഡ്ഫോൺ ഉപയോഗിക്കുക. പടിഞ്ഞാറുള്ള സ്ഥലങ്ങളുടെ ശബ്ദം കൂടുതൽ ഇടത്തും കിഴക്കുള്ളവയുടേത് കൂടുതൽ വലത്തും കേൾക്കും. ഒന്നും കേൾക്കുന്നില്ലെങ്കിൽ ഈ പേജ് Chrome, Edge, Firefox, Safari എന്നിവയിലൊന്നിൽ തുറക്കുക. മറ്റ് ആപ്പുകൾക്കുള്ളിലെ ബ്രൗസറിൽ ശബ്ദം വരാതിരിക്കാം.',
       soundOn: 'ശബ്ദം: ഓൺ', soundOff: 'ശബ്ദം: ഓഫ്', volume: 'ശബ്ദത്തിന്റെ അളവ്', speak: 'ഉറക്കെ വായിക്കുക (സ്ക്രീൻ റീഡർ ഉപയോഗിക്കാത്തവർക്ക്)', soundbox: 'ശബ്ദം', zoombox: 'മാപ്പിന്റെ വലിപ്പം',
       mapTitle: 'മാപ്പിലൂടെ സഞ്ചരിക്കാം', mapKeys: 'ആരോ കീകൾ: നീങ്ങാൻ. Space: എവിടെയാണെന്ന് അറിയാൻ. Enter: അടുത്തുള്ള സ്ഥലം തുറക്കാൻ. Escape: ശബ്ദം നിർത്താൻ.',
       north: 'വടക്കോട്ട്', south: 'തെക്കോട്ട്', east: 'കിഴക്കോട്ട്', west: 'പടിഞ്ഞാറോട്ട്', whereami: 'ഞാൻ എവിടെയാണ്?', movebox: 'മാപ്പിൽ നീങ്ങാൻ',
@@ -35,7 +35,7 @@
       political: 'ഇന്ത്യയുടെ രാഷ്ട്രീയ മാപ്പ്', ask: 'സംശയം ചോദിക്കാം / പ്രശ്നം അറിയിക്കാം', more: 'മറ്റു ടൂളുകൾ',
       approx: 'ഭൂപ്രകൃതി വിഭാഗങ്ങളുടെ അതിരുകളും, പർവ്വതനിരകളുടെയും കേരളത്തിലെ നദികളുടെയും വരകളും ഏകദേശമാണ്. സഞ്ചരിക്കുമ്പോൾ പറയുന്ന ഉയരം ഏകദേശം 20 കിലോമീറ്റർ ചുറ്റളവിലെ ശരാശരിയാണ്.',
       height: m => `ഉയരം ഏകദേശം ${m} മീറ്റർ`, outside: 'ഇന്ത്യയ്ക്ക് പുറത്ത്', near: n => `${n} അടുത്ത്`, source: 'നദി ഇവിടെ തുടങ്ങുന്നു', mouth: 'നദി ഇവിടെ അവസാനിക്കുന്നു', joins: (a, b) => `സംഗമം: ${a}, ${b}`, point: (i, n) => `${n}-ൽ ${i}`,
-      edge: 'മാപ്പിന്റെ അറ്റം', arabian: 'അറബിക്കടൽ', bengal: 'ബംഗാൾ ഉൾക്കടൽ', ocean: 'ഇന്ത്യൻ മഹാസമുദ്രം', noVoice: 'ഈ ഭാഷ വായിക്കാനുള്ള ശബ്ദം ഈ ഉപകരണത്തിലില്ല.',
+      blocked: 'ബ്രൗസർ ശബ്ദം തടഞ്ഞിരിക്കുന്നു. ഏതെങ്കിലും ബട്ടൺ ഒരിക്കൽ കൂടി അമർത്തുക.', edge: 'മാപ്പിന്റെ അറ്റം', arabian: 'അറബിക്കടൽ', bengal: 'ബംഗാൾ ഉൾക്കടൽ', ocean: 'ഇന്ത്യൻ മഹാസമുദ്രം', noVoice: 'ഈ ഭാഷ വായിക്കാനുള്ള ശബ്ദം ഈ ഉപകരണത്തിലില്ല.',
     },
   };
   const $ = id => document.getElementById(id), html = document.documentElement, S = NatureSound;
@@ -168,7 +168,7 @@
 
   // ---------- choosing a place ----------
   let chosen = null, at = -1, trip = null;
-  function hear(p) { if (p.shape.river) S.play(S.water(riverSize(p.id, .45)), pan(anchor(p)[0]) * .5, 9); else S.play(p.sound, pan(anchor(p)[0]) * .6, 9); }
+  function hear(p) { if (p.shape.river) S.play(S.water(riverSize(p.id, .45)), pan(anchor(p)[0]) * .5, 14); else S.play(p.sound, pan(anchor(p)[0]) * .6, 14); }
   function fill() {
     const p = chosen; if (!p) return; $('dname').textContent = p[lang]; $('dtext').textContent = p['d_' + lang]; $('follow').hidden = !p.shape.river;
     document.querySelectorAll('#groups button').forEach(b => b.dataset.id === p.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); mark(p);
@@ -214,6 +214,7 @@
     $('sound').textContent = t(S.isOn() ? 'soundOn' : 'soundOff'); $('trip').textContent = t('trip'); $('status').textContent = ''; $('fstatus').textContent = ''; build(); fill();
   }
   $('lang').addEventListener('click', () => { endTrip(); lang = lang === 'ml' ? 'en' : 'ml'; last = {}; try { localStorage.setItem('lang', lang); } catch (e) {} words(); });
+  S.onBlocked(() => tell(t('blocked')));
   $('sound').addEventListener('click', () => { S.setOn(!S.isOn()); $('sound').textContent = t(S.isOn() ? 'soundOn' : 'soundOff'); });
   $('volume').addEventListener('input', e => S.setVolume(e.target.value / 100));
   $('speak').addEventListener('change', e => { if (!('speechSynthesis' in window)) return; if (!e.target.checked) return speechSynthesis.cancel(); const v = speechSynthesis.getVoices(); if (v.length && !v.some(x => x.lang.toLowerCase().startsWith(lang))) tell(t('noVoice')); });

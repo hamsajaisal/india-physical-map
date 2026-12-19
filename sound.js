@@ -150,6 +150,9 @@ const NatureSound = (() => {
   }
 
   // ---- player ----
+  // how loud each sound is, so that the soft ones are still clear beside a screen reader voice
+  const LOUD = { stream: 1.5, river: 1.4, wide: 1.9, lake: 2.6, sea: 1.3, mountain: 2.2, forest: 2.8, desert: 2.4, plateau: 3, plain: 3 };
+  let blocked = null;
   let ctx, master, panner, on = true, volume = .8; const layers = {}; let stopTimer;
   const made = {}, make = name => made[name] || (made[name] = recipes[name]());
   // prepare the remaining sounds one by one in quiet moments, so that the first use has no delay
@@ -157,12 +160,16 @@ const NatureSound = (() => {
   function start() {
     if (!ctx) {
       setTimeout(warm, 1500);
+      try { navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: play even when the ring switch is on silent
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = volume;
       panner = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain();
-      panner.connect(master); master.connect(ctx.destination);
+      const limit = ctx.createDynamicsCompressor(); limit.threshold.value = -10; limit.knee.value = 8; limit.ratio.value = 12; limit.attack.value = .004; limit.release.value = .25;
+      panner.connect(limit); limit.connect(master); master.connect(ctx.destination);
+      // if the browser held the sound back, start it at the next key press or touch
+      for (const e of ['keydown', 'pointerup', 'touchend', 'click']) document.addEventListener(e, () => { if (on && ctx.state !== 'running') ctx.resume(); }, true);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') { ctx.resume(); setTimeout(() => { if (ctx.state !== 'running' && blocked) blocked(); }, 1200); }
   }
   function layer(name) {
     if (!layers[name]) {
@@ -177,7 +184,7 @@ const NatureSound = (() => {
     clearTimeout(stopTimer); if (!on) return; start();
     for (const n in mix) if (mix[n] > .01) layer(n);
     const t = ctx.currentTime;
-    for (const n in layers) { layers[n].gain.cancelScheduledValues(t); layers[n].gain.setTargetAtTime(mix[n] > .01 ? mix[n] : 0, t, .35); }
+    for (const n in layers) { layers[n].gain.cancelScheduledValues(t); layers[n].gain.setTargetAtTime(mix[n] > .01 ? mix[n] * LOUD[n] : 0, t, .25); }
     if (panner.pan) panner.pan.setTargetAtTime(Math.max(-.7, Math.min(.7, pan)), t, .2);
     if (seconds) stopTimer = setTimeout(() => stop(1.1), seconds * 1000);
   }
@@ -185,6 +192,7 @@ const NatureSound = (() => {
   // size 0 = small stream, 1 = broad river near the sea
   function water(size) { return size < .5 ? { stream: Math.cos(size * Math.PI), river: Math.sin(size * Math.PI) } : { river: Math.cos((size - .5) * Math.PI), wide: Math.sin((size - .5) * Math.PI) }; }
   return {
+    onBlocked(f) { blocked = f; },
     play, stop, water, recipes, SR,
     setOn(v) { on = v; if (!v) stop(.05); }, isOn: () => on,
     setVolume(v) { volume = v; if (ctx) master.gain.setTargetAtTime(v, ctx.currentTime, .05); },
