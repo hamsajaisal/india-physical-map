@@ -1,0 +1,223 @@
+// India Physical Map: lists, map cursor, river journeys and speech.
+(() => {
+  const T = {
+    en: {
+      title: 'India Physical Map', tagline: 'Rivers, mountains, plains and coasts, with the sounds of nature. For Classes 7 to 10.', skip: 'Go to the list of places',
+      other: 'മലയാളം', helpTitle: 'How to use this map',
+      help1: 'Choose a place from the list to hear about it and hear its sound. It is also marked on the map.',
+      help2: 'For a river, press “Next point” to travel down the river. The small stream slowly becomes a wide river.',
+      help3: 'On the map, the arrow keys move you about 50 km at a time. With Shift, about 10 km. The sound changes with the land: wind in the mountains, water near a river, waves by the sea.',
+      help4: 'On a phone, use the buttons under the map to go north, south, east or west. On the map, Space tells you where you are. Enter opens the nearest place. Escape stops the sound.',
+      help5: 'Use headphones if you can. Places in the west sound more to the left, and places in the east more to the right.',
+      soundOn: 'Sound: on', soundOff: 'Sound: off', volume: 'Volume', speak: 'Read aloud (if you do not use a screen reader)', soundbox: 'Sound', zoombox: 'Map size',
+      mapTitle: 'Explore the map', mapKeys: 'Arrow keys move. Space: where am I. Enter: open the nearest place. Escape: stop the sound.',
+      north: 'Go north', south: 'Go south', east: 'Go east', west: 'Go west', whereami: 'Where am I?', movebox: 'Move on the map',
+      zoomIn: 'Make the map bigger', zoomOut: 'Make the map smaller', hear: 'Hear the sound again', back: 'Back to the list',
+      followTitle: 'Travel down this river', next: 'Next point', prev: 'Previous point', trip: 'Play the whole journey', tripStop: 'Stop the journey', listTitle: 'Places',
+      political: 'India political map', ask: 'Ask a question or report a problem', more: 'More tools',
+      approx: 'The outlines of the physical divisions, and the lines of the mountains and the Kerala rivers, are approximate. Heights while moving are averages for an area of about 20 km.',
+      height: m => `height about ${m} metres`, outside: 'Outside India', near: n => `Near ${n}`, source: 'The river starts here', mouth: 'The river ends here', joins: (a, b) => `${a} joins ${b} here`, point: (i, n) => `Point ${i} of ${n}`,
+      edge: 'Edge of the map', arabian: 'Arabian Sea', bengal: 'Bay of Bengal', ocean: 'Indian Ocean', noVoice: 'This device has no voice for this language.',
+    },
+    ml: {
+      title: 'ഇന്ത്യ: ഭൂപ്രകൃതി മാപ്പ്', tagline: 'നദികൾ, പർവ്വതങ്ങൾ, സമതലങ്ങൾ, തീരങ്ങൾ, പ്രകൃതിയുടെ ശബ്ദങ്ങളോടെ. 7 മുതൽ 10 വരെ ക്ലാസുകൾക്ക്.', skip: 'സ്ഥലങ്ങളുടെ പട്ടികയിലേക്ക് പോകാം',
+      other: 'English', helpTitle: 'ഈ മാപ്പ് എങ്ങനെ ഉപയോഗിക്കാം',
+      help1: 'പട്ടികയിൽ നിന്ന് ഒരു സ്ഥലം തിരഞ്ഞെടുത്താൽ അതിന്റെ വിവരവും ശബ്ദവും കേൾക്കാം. മാപ്പിലും അത് അടയാളപ്പെടുത്തും.',
+      help2: 'നദിയാണെങ്കിൽ “അടുത്ത സ്ഥലം” അമർത്തി നദിയോടൊപ്പം താഴേക്ക് യാത്ര ചെയ്യാം. ചെറിയ അരുവി പതുക്കെ വലിയ നദിയാകുന്നത് കേൾക്കാം.',
+      help3: 'മാപ്പിൽ ആരോ കീ അമർത്തിയാൽ ഏകദേശം 50 കിലോമീറ്റർ വീതം നീങ്ങും. Shift കൂടി അമർത്തിയാൽ 10 കിലോമീറ്റർ വീതം. സ്ഥലത്തിനനുസരിച്ച് ശബ്ദം മാറും: മലയിൽ കാറ്റ്, നദിക്കടുത്ത് വെള്ളം, കടൽത്തീരത്ത് തിര.',
+      help4: 'ഫോണിൽ, മാപ്പിന് താഴെയുള്ള ദിശാ ബട്ടണുകൾ ഉപയോഗിച്ച് നീങ്ങാം. മാപ്പിൽ Space അമർത്തിയാൽ എവിടെയാണെന്ന് പറയും. Enter അമർത്തിയാൽ അടുത്തുള്ള സ്ഥലം തുറക്കും. Escape അമർത്തിയാൽ ശബ്ദം നിൽക്കും.',
+      help5: 'കഴിയുമെങ്കിൽ ഹെഡ്ഫോൺ ഉപയോഗിക്കുക. പടിഞ്ഞാറുള്ള സ്ഥലങ്ങളുടെ ശബ്ദം കൂടുതൽ ഇടത്തും കിഴക്കുള്ളവയുടേത് കൂടുതൽ വലത്തും കേൾക്കും.',
+      soundOn: 'ശബ്ദം: ഓൺ', soundOff: 'ശബ്ദം: ഓഫ്', volume: 'ശബ്ദത്തിന്റെ അളവ്', speak: 'ഉറക്കെ വായിക്കുക (സ്ക്രീൻ റീഡർ ഉപയോഗിക്കാത്തവർക്ക്)', soundbox: 'ശബ്ദം', zoombox: 'മാപ്പിന്റെ വലിപ്പം',
+      mapTitle: 'മാപ്പിലൂടെ സഞ്ചരിക്കാം', mapKeys: 'ആരോ കീകൾ: നീങ്ങാൻ. Space: എവിടെയാണെന്ന് അറിയാൻ. Enter: അടുത്തുള്ള സ്ഥലം തുറക്കാൻ. Escape: ശബ്ദം നിർത്താൻ.',
+      north: 'വടക്കോട്ട്', south: 'തെക്കോട്ട്', east: 'കിഴക്കോട്ട്', west: 'പടിഞ്ഞാറോട്ട്', whereami: 'ഞാൻ എവിടെയാണ്?', movebox: 'മാപ്പിൽ നീങ്ങാൻ',
+      zoomIn: 'മാപ്പ് വലുതാക്കാം', zoomOut: 'മാപ്പ് ചെറുതാക്കാം', hear: 'ശബ്ദം വീണ്ടും കേൾക്കാം', back: 'പട്ടികയിലേക്ക് മടങ്ങാം',
+      followTitle: 'ഈ നദിയോടൊപ്പം യാത്ര ചെയ്യാം', next: 'അടുത്ത സ്ഥലം', prev: 'മുൻ സ്ഥലം', trip: 'യാത്ര മുഴുവൻ കേൾക്കാം', tripStop: 'യാത്ര നിർത്താം', listTitle: 'സ്ഥലങ്ങൾ',
+      political: 'ഇന്ത്യയുടെ രാഷ്ട്രീയ മാപ്പ്', ask: 'സംശയം ചോദിക്കാം / പ്രശ്നം അറിയിക്കാം', more: 'മറ്റു ടൂളുകൾ',
+      approx: 'ഭൂപ്രകൃതി വിഭാഗങ്ങളുടെ അതിരുകളും, പർവ്വതനിരകളുടെയും കേരളത്തിലെ നദികളുടെയും വരകളും ഏകദേശമാണ്. സഞ്ചരിക്കുമ്പോൾ പറയുന്ന ഉയരം ഏകദേശം 20 കിലോമീറ്റർ ചുറ്റളവിലെ ശരാശരിയാണ്.',
+      height: m => `ഉയരം ഏകദേശം ${m} മീറ്റർ`, outside: 'ഇന്ത്യയ്ക്ക് പുറത്ത്', near: n => `${n} അടുത്ത്`, source: 'നദി ഇവിടെ തുടങ്ങുന്നു', mouth: 'നദി ഇവിടെ അവസാനിക്കുന്നു', joins: (a, b) => `സംഗമം: ${a}, ${b}`, point: (i, n) => `${n}-ൽ ${i}`,
+      edge: 'മാപ്പിന്റെ അറ്റം', arabian: 'അറബിക്കടൽ', bengal: 'ബംഗാൾ ഉൾക്കടൽ', ocean: 'ഇന്ത്യൻ മഹാസമുദ്രം', noVoice: 'ഈ ഭാഷ വായിക്കാനുള്ള ശബ്ദം ഈ ഉപകരണത്തിലില്ല.',
+    },
+  };
+  const $ = id => document.getElementById(id), html = document.documentElement, S = NatureSound;
+  let lang = html.lang === 'ml' ? 'ml' : 'en';
+  const t = k => T[lang][k], byId = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+  // ---------- geometry ----------
+  const K = MAP.w / (MAP.lon1 - MAP.lon0), my = la => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)) * 180 / Math.PI, top = my(MAP.lat1);
+  const X = lo => (lo - MAP.lon0) * K, Y = la => (top - my(la)) * K, XY = c => [X(c[0]), Y(c[1])];
+  const path = (pts, close) => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + (close ? 'Z' : '');
+  const km = (a, b) => Math.hypot((a[0] - b[0]) * Math.cos((a[1] + b[1]) * Math.PI / 360), a[1] - b[1]) * 111.2;
+  const inRing = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+  const inPolys = (p, polys) => polys.some(q => inRing(p, q[0]) && !q.slice(1).some(h => inRing(p, h)));
+  const STATES = INDIA_STATES.features.map(f => {
+    const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates, all = polys.flatMap(q => q[0]);
+    return { name: f.properties.name, polys, box: [Math.min(...all.map(c => c[0])), Math.min(...all.map(c => c[1])), Math.max(...all.map(c => c[0])), Math.max(...all.map(c => c[1]))] };
+  });
+  const stateAt = p => STATES.find(s => p[0] >= s.box[0] && p[0] <= s.box[2] && p[1] >= s.box[1] && p[1] <= s.box[3] && inPolys(p, s.polys));
+  // rivers often run along a border, so also look a few kilometres to each side
+  const stateNear = p => stateAt(p) || [[.1, 0], [-.1, 0], [0, .1], [0, -.1]].map(d => stateAt([p[0] + d[0], p[1] + d[1]])).find(Boolean);
+  const stateName = s => lang === 'ml' ? STATE_ML[s.name] : s.name;
+  const heights = Uint8Array.from(atob(MAP.heights), c => c.charCodeAt(0));
+  const cell = p => { const i = Math.floor((p[0] - MAP.lon0) / MAP.step), j = Math.floor((MAP.lat1 - p[1]) / MAP.step); return i < 0 || j < 0 || i >= MAP.gw || j >= MAP.gh ? 0 : heights[j * MAP.gw + i]; };
+  const metres = p => { const v = cell(p); return v ? ((v - 1) / 254) ** 2 * 8848 : 0; };
+  const say_m = m => t('height')((m < 100 ? Math.max(10, Math.round(m / 10) * 10) : m < 1000 ? Math.round(m / 50) * 50 : Math.round(m / 100) * 100).toLocaleString('en-IN'));
+  const divisionAt = p => { const q = XY(p); return Object.keys(MAP.divisions).find(k => inPolys(q, MAP.divisions[k])); };
+  const segDist = (p, a, b) => { const c = Math.cos(p[1] * Math.PI / 180), ax = (a[0] - p[0]) * c, ay = a[1] - p[1], dx = (b[0] - a[0]) * c, dy = b[1] - a[1], l = dx * dx + dy * dy, u = l ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l)) : 0; return [Math.hypot(ax + u * dx, ay + u * dy) * 111.2, u]; };
+  const lineDist = (p, line) => { let best = [1e9, 0]; for (let i = 1; i < line.length; i++) { const [d, u] = segDist(p, line[i - 1], line[i]); if (d < best[0]) best = [d, (i - 1 + u) / (line.length - 1)]; } return best; };
+  const pan = lo => (lo - 82) / 14;
+
+  // points every 60 km or so along each river, for the journey
+  const stops = {};
+  function journey(id) {
+    if (stops[id]) return stops[id];
+    const r = MAP.rivers[id], out = [r[0]]; let total = 0; for (let i = 1; i < r.length; i++) total += km(r[i - 1], r[i]);
+    const step = Math.max(18, Math.min(75, total / 16)); let left = step;
+    for (let i = 1; i < r.length; i++) { let a = r[i - 1], d = km(a, r[i]); while (d >= left) { const u = left / d; a = [a[0] + (r[i][0] - a[0]) * u, a[1] + (r[i][1] - a[1]) * u]; out.push(a); d = km(a, r[i]); left = step; } left -= d; }
+    if (km(out.at(-1), r.at(-1)) < step * .4 && out.length > 1) out.pop(); out.push(r.at(-1));
+    const pts = out.map(p => ({ p, notes: [] }));
+    const nearest = c => pts.reduce((m, s, i) => km(s.p, c) < km(pts[m].p, c) ? i : m, 0);
+    TOWNS.filter(w => w[4].split(' ').includes(id)).forEach(w => pts[nearest(w)].notes.push(() => lang === 'ml' ? w[3] : w[2]));
+    PLACES.filter(q => q.joins === id).forEach(q => { const e = MAP.rivers[q.id].at(-1); if (lineDist(e, r)[0] < 60) pts[nearest(e)].notes.push(() => t('joins')(q[lang], byId[id][lang])); });
+    if (byId[id].joins) pts.at(-1).notes.push(() => t('joins')(byId[id][lang], byId[byId[id].joins][lang]));
+    return stops[id] = pts;
+  }
+  // how big a river is at its end, from 0 (stream) to 1 (broad)
+  const SIZE = { ganga: 1, brahmaputra: 1, indus: 1, godavari: .95, krishna: .9, mahanadi: .9, narmada: .85, yamuna: .8, kaveri: .8, chenab: .75, sutlej: .75, ghaghara: .75, kosi: .7, gandak: .7, tapi: .7, son: .65, luni: .3, bharathapuzha: .55, periyar: .6, pamba: .5 };
+  const riverSize = (id, f) => Math.min(1, (SIZE[id] || .6) * Math.pow(Math.max(0, f), .6));
+
+  // ---------- drawing ----------
+  const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+  const svg = $('svg'); $('relief').setAttribute('width', MAP.w); $('relief').setAttribute('height', MAP.h);
+  $('border').setAttribute('d', INDIA_STATES.features.map(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map(q => q.map(r => path(r.map(XY), true)).join('')).join('')).join(''));
+  for (const k in MAP.divisions) el('path', { id: 'div-' + k, 'fill-rule': 'evenodd', d: MAP.divisions[k].map(q => q.map(r => path(r, true)).join('')).join('') }, $('divs')).addEventListener('click', e => clickMap(e));
+  for (const k in MAP.rivers) el('path', { id: 'riv-' + k, d: path(MAP.rivers[k].map(XY)) }, $('rivers')).addEventListener('click', e => { e.stopPropagation(); choose(k); });
+  let zoom = 1, centre = [MAP.w / 2, MAP.h / 2], cur = [76.3, 10.6];
+  function view() {
+    const w = MAP.w / zoom, h = MAP.h / zoom, x = Math.max(0, Math.min(MAP.w - w, centre[0] - w / 2)), y = Math.max(0, Math.min(MAP.h - h, centre[1] - h / 2));
+    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); $('cursor').setAttribute('r', 9 / Math.sqrt(zoom)); $('zout').disabled = zoom <= 1; $('zin').disabled = zoom >= 5;
+  }
+  function drawCursor(show = true) { const [x, y] = XY(cur); $('cursor').setAttribute('cx', x); $('cursor').setAttribute('cy', y); $('cursor').style.display = show ? '' : 'none'; if (zoom > 1) { centre = [x, y]; view(); } }
+  const anchor = p => { const s = p.shape; if (s.river) { const r = MAP.rivers[s.river]; return r[r.length >> 1]; } if (s.line || s.lines) { const l = s.line || s.lines[0]; return l[l.length >> 1]; } if (s.at && !s.div) return s.at; return { himalaya: [79, 31], plains: [80.5, 26.9], desert: [72, 26.7], plateau: [77.5, 18.5], coast: [80, 14], islands: [92.8, 12] }[s.div]; };
+  function mark(p) {
+    const m = $('mark'); m.textContent = ''; document.querySelectorAll('#divs .on, #rivers .on').forEach(e => e.classList.remove('on')); document.querySelectorAll('.halo').forEach(e => e.remove()); $('divs').classList.remove('dim');
+    if (!p) return; const s = p.shape;
+    if (s.div) { $('div-' + s.div).classList.add('on'); $('divs').classList.add('dim'); }
+    if (s.river) { const r = $('riv-' + s.river), h = el('path', { class: 'halo', d: r.getAttribute('d') }); $('rivers').append(h, r); r.classList.add('on'); }
+    (s.lines || (s.line ? [s.line] : [])).forEach(l => el('path', { d: path(l.map(XY)) }, m));
+    if (s.at) el('circle', { cx: X(s.at[0]), cy: Y(s.at[1]), r: Math.max(13, s.r * K) }, m);
+    const a = XY(anchor(p)); if (zoom > 1) { centre = a; view(); }
+    const label = el('text', { x: Math.max(130, Math.min(MAP.w - 130, a[0])), y: Math.max(40, a[1] - (s.at && !s.div ? Math.max(22, s.r * K + 10) : 18)), 'font-size': 30 / Math.sqrt(zoom) }, m); label.textContent = p[lang];
+    const half = label.getComputedTextLength() / 2 + 12; label.setAttribute('x', Math.max(half, Math.min(MAP.w - half, a[0])));
+  }
+
+  // ---------- speech ----------
+  let liveFlip = false;
+  function aloud(text) {
+    if (!$('speak').checked || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'ml' ? 'ml-IN' : 'en-IN';
+    const v = speechSynthesis.getVoices().find(x => x.lang.replace('_', '-').toLowerCase().startsWith(lang === 'ml' ? 'ml' : 'en-in')); if (v) u.voice = v; speechSynthesis.speak(u);
+  }
+  function tell(text, box) { $(box || 'status').textContent = text; $('live').textContent = text + ((liveFlip = !liveFlip) ? '\u00a0' : ''); aloud(text); }
+
+  // ---------- moving on the map ----------
+  function look(p) {
+    const st = stateAt(p), v = cell(p), o = { st, sea: !st && !v, m: metres(p) };
+    o.div = st && divisionAt(p); if (st && !o.div) { let best = 1e9; for (const d of [[.3, 0], [-.3, 0], [0, .3], [0, -.3]]) { const k = divisionAt([p[0] + d[0], p[1] + d[1]]); if (k && best > 1) { o.div = k; best = 1; } } }
+    o.near = PLACES.filter(q => q.group !== 'division' && q.group !== 'plateau').map(q => { const s = q.shape; let d, f = 0; if (s.river) [d, f] = lineDist(p, MAP.rivers[s.river]); else if (s.at) d = Math.max(0, km(p, s.at) - (s.r > .3 ? s.r * 100 : 0)); else d = Math.min(...(s.lines || [s.line]).map(l => lineDist(p, l)[0])); return { q, d, f }; }).sort((a, b) => a.d - b.d);
+    return o;
+  }
+  const seaName = p => p[1] < 8 && p[0] < 88 && p[0] > 73 ? t('ocean') : p[0] < 77.6 ? t('arabian') : t('bengal');
+  let last = {};
+  function describe(o, full) {
+    const out = [];
+    const close = o.near.filter(n => n.d < (n.q.shape.river ? 16 : 32)).slice(0, 2).map(n => n.q);
+    if (close.length) { const key = close.map(q => q.id).join(); if (full || key !== last.near) out.push(close.map(q => q[lang]).join(', ')); last.near = key; } else last.near = '';
+    const where = o.st ? stateName(o.st) : o.sea ? seaName(cur) : t('outside');
+    if (full || where !== last.where || !out.length) out.push(where); last.where = where;
+    if (o.div) { if (full || o.div !== last.div) out.push(byId[o.div][lang]); } last.div = o.div;
+    if (!o.sea) out.push(say_m(o.m));
+    return out.join('. ') + '.';
+  }
+  function soundscape(p, o, seconds) {
+    const mix = {}, put = (k, v) => { mix[k] = Math.min(1, Math.max(mix[k] || 0, v)); };
+    const r = o.near.find(n => n.q.shape.river); let water = 0;
+    if (r && r.d < 80 && !o.sea) { water = Math.pow(1 - r.d / 80, 1.4); const w = S.water(riverSize(r.q.id, r.f)); for (const k in w) put(k, w[k] * water); }
+    const lake = o.near.find(n => ['wular', 'sambhar', 'chilika', 'vembanad'].includes(n.q.id)); if (lake && lake.d < 35) put('lake', 1 - lake.d / 40);
+    if (o.sea) put('sea', 1);
+    else {
+      let d = 9; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const q = [p[0] + i * .2, p[1] + j * .2]; if (!cell(q) && !stateAt(q)) d = Math.min(d, Math.hypot(i, j)); } if (d < 4) put('sea', .75 - d * .17);
+      const bg = 1 - water * .7, high = Math.min(1, o.m / 2600);
+      if (o.div === 'desert') put('desert', .9 * bg); else if (o.div === 'plains') put('plain', .9 * bg); else if (o.m > 2200) put('mountain', .95 * bg); else if (o.div === 'himalaya' || o.m > 750) { put('forest', .9 * bg); put('mountain', high * .6 * bg); } else put(o.div === 'coast' ? 'plain' : 'plateau', .6 * bg);
+    }
+    S.play(mix, pan(p[0]), seconds);
+  }
+  function moveTo(p, full, seconds) { cur = p; drawCursor(); const o = look(p); tell(describe(o, full)); soundscape(p, o, seconds); return o; }
+  function go(d, s, seconds) { const p = [cur[0] + d[0] * s, cur[1] + d[1] * s]; endTrip(); if (p[0] < MAP.lon0 + .2 || p[0] > MAP.lon1 - .2 || p[1] < MAP.lat0 + .2 || p[1] > MAP.lat1 - .2) tell(t('edge')); else moveTo(p, !d[0] && !d[1], seconds); }
+  document.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => go(b.dataset.move.split(' ').map(Number), .5, 12)));
+  $('map').addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (d) {
+      e.preventDefault(); go(d, e.shiftKey ? .1 : .5);
+    } else if (e.key === ' ') { e.preventDefault(); moveTo(cur, true); } else if (e.key === 'Enter') { e.preventDefault(); const n = look(cur).near[0]; if (n) choose(n.q.id); }
+  });
+  $('map').addEventListener('blur', () => { if (!trip) S.stop(.6); });
+  function clickMap(e) { const r = svg.createSVGPoint(); r.x = e.clientX; r.y = e.clientY; const q = r.matrixTransform(svg.getScreenCTM().inverse()); const lon = q.x / K + MAP.lon0, lat = (Math.atan(Math.exp((top - q.y / K) * Math.PI / 180)) - Math.PI / 4) * 360 / Math.PI; endTrip(); $('map').focus({ preventScroll: true }); moveTo([lon, lat], true); }
+  svg.addEventListener('click', e => { if (!e.target.closest('#divs, #rivers')) clickMap(e); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { endTrip(); S.stop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); } });
+
+  // ---------- choosing a place ----------
+  let chosen = null, at = -1, trip = null;
+  function hear(p) { if (p.shape.river) S.play(S.water(riverSize(p.id, .45)), pan(anchor(p)[0]) * .5, 9); else S.play(p.sound, pan(anchor(p)[0]) * .6, 9); }
+  function fill() {
+    const p = chosen; if (!p) return; $('dname').textContent = p[lang]; $('dtext').textContent = p['d_' + lang]; $('follow').hidden = !p.shape.river;
+    document.querySelectorAll('#groups button').forEach(b => b.dataset.id === p.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); mark(p);
+  }
+  function choose(id) {
+    endTrip(); chosen = byId[id]; at = -1; $('fstatus').textContent = ''; $('detail').hidden = false; fill(); const a = anchor(chosen); cur = a.slice(); last = {}; drawCursor(!chosen.shape.river && !chosen.shape.div); $('status').textContent = chosen[lang];
+    $('dname').focus(); hear(chosen); aloud(chosen[lang] + '. ' + chosen['d_' + lang]);
+  }
+  $('dsound').addEventListener('click', () => { endTrip(); hear(chosen); });
+  $('back').addEventListener('click', () => { endTrip(); S.stop(.4); const b = document.querySelector(`#groups button[data-id="${chosen.id}"]`); b.focus(); });
+
+  function stepRiver(d) {
+    const id = chosen.id, pts = journey(id), n = pts.length, before = at; at = Math.max(0, Math.min(n - 1, at + d)); const s = pts[at], st = stateNear(s.p), out = [];
+    cur = s.p.slice(); drawCursor(); last = {};
+    if (at === 0) out.push(t('source')); if (at === n - 1) out.push(t('mouth')); s.notes.forEach(f => out.push(f()));
+    const prev = before >= 0 && before !== at ? stateNear(pts[before].p) : null, sea = !st && !cell(s.p);
+    if (before < 0 || before === at || (st && st.name) !== (prev && prev.name)) out.push(st ? stateName(st) : sea ? seaName(s.p) : t('outside'));
+    if (!sea) out.push(say_m(metres(s.p))); out.push(t('point')(at + 1, n));
+    tell(out.join('. ') + '.', 'fstatus');
+    const f = at / (n - 1), mix = S.water(riverSize(id, f)); if (at === n - 1 && !chosen.joins && id !== 'luni' && id !== 'pamba') mix.sea = .7; if (id === 'luni') mix.desert = .5;
+    S.play(mix, pan(s.p[0]), trip ? 0 : 12); return at < n - 1;
+  }
+  $('next').addEventListener('click', () => { endTrip(); stepRiver(1); });
+  $('prev').addEventListener('click', () => { endTrip(); stepRiver(-1); });
+  function endTrip() { if (!trip) return; clearTimeout(trip); trip = null; $('trip').textContent = t('trip'); S.stop(.8); }
+  $('trip').addEventListener('click', () => {
+    if (trip) return endTrip(); at = -1; $('trip').textContent = t('tripStop');
+    const go = () => { trip = trip || 1; const more = stepRiver(1); trip = setTimeout(more ? go : endTrip, 6000); }; trip = 1; go();
+  });
+
+  // ---------- lists, language, buttons ----------
+  function build() {
+    const box = $('groups'); box.textContent = '';
+    for (const g of GROUPS) {
+      const h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = g[lang];
+      for (const p of PLACES.filter(q => q.group === g.id)) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.id = p.id; b.textContent = p[lang]; b.addEventListener('click', () => choose(p.id)); li.append(b); ul.append(li); }
+      ul.setAttribute('role', 'list'); box.append(h, ul);
+    }
+  }
+  function words() {
+    html.lang = lang; document.title = t('title'); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+    $('lang').textContent = t('other'); $('lang').lang = lang === 'ml' ? 'en' : 'ml'; $('soundbox').setAttribute('aria-label', t('soundbox')); $('zoombox').setAttribute('aria-label', t('zoombox')); $('movebox').setAttribute('aria-label', t('movebox'));
+    $('sound').textContent = t(S.isOn() ? 'soundOn' : 'soundOff'); $('trip').textContent = t('trip'); $('status').textContent = ''; $('fstatus').textContent = ''; build(); fill();
+  }
+  $('lang').addEventListener('click', () => { endTrip(); lang = lang === 'ml' ? 'en' : 'ml'; last = {}; try { localStorage.setItem('lang', lang); } catch (e) {} words(); });
+  $('sound').addEventListener('click', () => { S.setOn(!S.isOn()); $('sound').textContent = t(S.isOn() ? 'soundOn' : 'soundOff'); });
+  $('volume').addEventListener('input', e => S.setVolume(e.target.value / 100));
+  $('speak').addEventListener('change', e => { if (!('speechSynthesis' in window)) return; if (!e.target.checked) return speechSynthesis.cancel(); const v = speechSynthesis.getVoices(); if (v.length && !v.some(x => x.lang.toLowerCase().startsWith(lang))) tell(t('noVoice')); });
+  $('zin').addEventListener('click', () => { zoom = Math.min(5, zoom * 1.5); centre = XY(cur); view(); });
+  $('zout').addEventListener('click', () => { zoom = zoom < 1.6 ? 1 : zoom / 1.5; view(); });
+  view(); drawCursor(false); words();
+})();

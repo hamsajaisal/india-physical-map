@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Physical Map</title>
+<script>(function(){var l=null;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang');}catch(e){}if(!l)l=(navigator.language||'').indexOf('ml')===0?'ml':'en';document.documentElement.lang=l==='ml'?'ml':'en';})();</script>
+<meta name="description" content="A talking physical map of India for Classes 7 to 10: rivers, mountains, plateaus, plains and coasts, with nature sounds, in Malayalam and English. Made for keyboard and screen reader users too.">
+<meta property="og:title" content="India Physical Map">
+<meta property="og:description" content="Rivers, mountains, plains and coasts of India, with nature sounds. In Malayalam and English.">
+<meta property="og:image" content="https://hamsajaisal.com/assets/share.png">
+<link rel="icon" href="https://hamsajaisal.com/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lists" data-t="skip"></a>
+<header>
+  <div>
+    <h1 data-t="title"></h1>
+    <p data-t="tagline"></p>
+  </div>
+  <button type="button" id="lang"></button>
+</header>
+
+<main>
+  <details id="help">
+    <summary data-t="helpTitle"></summary>
+    <ul>
+      <li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="help5"></li>
+    </ul>
+  </details>
+
+  <div class="tools" role="group" id="soundbox">
+    <button type="button" id="sound"></button>
+    <label><span data-t="volume"></span> <input type="range" id="volume" min="0" max="100" step="10" value="80"></label>
+    <label class="check"><input type="checkbox" id="speak"> <span data-t="speak"></span></label>
+  </div>
+
+  <div class="cols">
+    <section id="mapbox" aria-labelledby="maphead">
+      <h2 id="maphead" data-t="mapTitle"></h2>
+      <p id="mapkeys" data-t="mapKeys"></p>
+      <div id="map" tabindex="0" role="application" aria-labelledby="maphead" aria-describedby="mapkeys">
+        <svg id="svg" aria-hidden="true" focusable="false">
+          <image id="relief" href="relief.webp" x="0" y="0" preserveAspectRatio="none"/>
+          <path id="border"/><g id="divs"></g><g id="rivers"></g><g id="mark"></g><circle id="cursor" r="9"/>
+        </svg>
+      </div>
+      <p id="status"></p>
+      <div class="zoom" role="group" id="movebox">
+        <button type="button" data-move="0 1" data-t="north"></button>
+        <button type="button" data-move="0 -1" data-t="south"></button>
+        <button type="button" data-move="1 0" data-t="east"></button>
+        <button type="button" data-move="-1 0" data-t="west"></button>
+        <button type="button" data-move="0 0" data-t="whereami"></button>
+      </div>
+      <div class="zoom" role="group" id="zoombox">
+        <button type="button" id="zin" data-t="zoomIn"></button>
+        <button type="button" id="zout" data-t="zoomOut"></button>
+      </div>
+    </section>
+
+    <div class="side">
+      <section id="detail" aria-labelledby="dname" hidden>
+        <h2 id="dname" tabindex="-1"></h2>
+        <p id="dtext"></p>
+        <div class="row">
+          <button type="button" id="dsound" data-t="hear"></button>
+          <button type="button" id="back" data-t="back"></button>
+        </div>
+        <div id="follow" hidden>
+          <h3 data-t="followTitle"></h3>
+          <div class="row">
+            <button type="button" id="next" data-t="next"></button>
+            <button type="button" id="prev" data-t="prev"></button>
+            <button type="button" id="trip"></button>
+          </div>
+          <p id="fstatus"></p>
+        </div>
+      </section>
+      <section id="lists" aria-labelledby="listhead" tabindex="-1">
+        <h2 id="listhead" data-t="listTitle"></h2>
+        <div id="groups"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="live" class="vh" aria-live="polite" aria-atomic="true"></div>
+
+<footer>
+  <p><a href="https://hamsajaisal.com/india-map-for-vi/" data-t="political"></a> · <a href="https://hamsajaisal.com/support/?project=india-physical-map" data-t="ask"></a> · <a href="https://hamsajaisal.com/tools/" data-t="more"></a></p>
+  <p lang="en">Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, simplified. Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> (SRTM, ETOPO1, GMTED2010). Rivers: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+  <p data-t="approx"></p>
+</footer>
+
+<script src="india-states.js"></script>
+<script src="map-data.js"></script>
+<script src="content.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
