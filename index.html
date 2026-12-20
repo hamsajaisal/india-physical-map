@@ -10,7 +10,7 @@
 <meta property="og:description" content="Rivers, mountains, plains and coasts of India, with nature sounds. In Malayalam and English.">
 <meta property="og:image" content="https://hamsajaisal.com/assets/share.png">
 <link rel="icon" href="https://hamsajaisal.com/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#lists" data-t="skip"></a>
@@ -26,7 +26,7 @@
   <details id="help">
     <summary data-t="helpTitle"></summary>
     <ul>
-      <li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="help5"></li><li data-t="help6"></li><li data-t="help7"></li>
+      <li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="help5"></li><li data-t="help6"></li><li data-t="help7"></li><li data-t="help8"></li>
     </ul>
   </details>
 
@@ -38,14 +38,14 @@
     <label class="check"><input type="checkbox" id="speak"> <span data-t="speak"></span></label>
   </div>
 
-  <div class="cols">
+  <div class="cols" id="screen">
     <section id="mapbox" aria-labelledby="maphead">
       <h2 id="maphead" data-t="mapTitle"></h2>
       <p id="mapkeys" data-t="mapKeys"></p>
       <div id="map" tabindex="0" role="application" aria-labelledby="maphead" aria-describedby="mapkeys">
         <svg id="svg" aria-hidden="true" focusable="false">
-          <image id="relief" href="relief.webp?v=3" x="0" y="0" preserveAspectRatio="none"/>
-          <path id="border"/><g id="divs"></g><g id="rivers"></g><g id="mark"></g><circle id="cursor" r="9"/>
+          <image id="relief" href="relief.webp?v=4" x="0" y="0" preserveAspectRatio="none"/>
+          <path id="border"/><g id="divs"></g><g id="rivers"></g><g id="signs"></g><g id="names"></g><g id="mark"></g><circle id="cursor" r="9"/>
         </svg>
       </div>
       <p id="status"></p>
@@ -59,7 +59,25 @@
       <div class="zoom" role="group" id="zoombox">
         <button type="button" id="zin" data-t="zoomIn"></button>
         <button type="button" id="zout" data-t="zoomOut"></button>
+        <button type="button" id="full" hidden></button>
+        <label class="check"><input type="checkbox" id="shownames" checked> <span data-t="showNames"></span></label>
       </div>
+      <details id="legend">
+        <summary data-t="legend"></summary>
+        <ul role="list">
+          <li><i style="background:#689e60"></i><span data-t="lg1"></span></li>
+          <li><i style="background:#ded08a"></i><span data-t="lg2"></span></li>
+          <li><i style="background:#be8e54"></i><span data-t="lg3"></span></li>
+          <li><i style="background:#84604a"></i><span data-t="lg4"></span></li>
+          <li><i style="background:#f4f2f1"></i><span data-t="lg5"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-11 4C-5 -8 3 10 11 -4" fill="none" stroke="#1553b5" stroke-width="3"/></svg><span data-t="lgRiver"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -8L8 6H-8Z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg><span data-t="lgPeak"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -8L8 0L0 8L-8 0Z" fill="#7a1fa2" stroke="#fff" stroke-width="1.5"/></svg><span data-t="lgPass"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="6.5" fill="#1e88e5" stroke="#fff" stroke-width="1.5"/></svg><span data-t="lgLake"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6 -6H6V6H-6Z" fill="#b23c00" stroke="#fff" stroke-width="1.5"/></svg><span data-t="lgEnd"></span></li>
+          <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="8" fill="#d32f2f" stroke="#fff" stroke-width="2.5"/></svg><span data-t="lgYou"></span></li>
+        </ul>
+      </details>
     </section>
 
     <div class="side">
@@ -93,10 +111,9 @@
         <div id="groups"></div>
       </section>
     </div>
+    <div id="live" class="vh" aria-live="polite" aria-atomic="true"></div>
   </div>
 </main>
-
-<div id="live" class="vh" aria-live="polite" aria-atomic="true"></div>
 
 <footer>
   <p><a href="https://hamsajaisal.com/india-map-for-vi/" data-t="political"></a> · <a href="https://hamsajaisal.com/support/?project=india-physical-map" data-t="ask"></a> · <a href="https://hamsajaisal.com/tools/" data-t="more"></a></p>
@@ -104,10 +121,10 @@
   <p data-t="approx"></p>
 </footer>
 
-<script src="india-states.js?v=3"></script>
-<script src="map-data.js?v=3"></script>
-<script src="content.js?v=3"></script>
-<script src="sound.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="india-states.js?v=4"></script>
+<script src="map-data.js?v=4"></script>
+<script src="content.js?v=4"></script>
+<script src="sound.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

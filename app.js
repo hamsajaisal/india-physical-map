@@ -14,6 +14,8 @@
       soundOn: 'Sound: on', soundOff: 'Sound: off', volume: 'Volume', speak: 'Read aloud (if you do not use a screen reader)', soundbox: 'Sound', zoombox: 'Map size',
       mapTitle: 'Explore the map', mapKeys: 'Arrow keys move. Space: where am I. Enter: open the nearest place. Escape: stop the sound.',
       north: 'Go north', south: 'Go south', east: 'Go east', west: 'Go west', whereami: 'Where am I?', movebox: 'Move on the map',
+      showNames: 'Show names on the map', fullOn: 'Full screen', fullOff: 'Leave full screen', legend: 'Colours and signs on the map', lg1: 'Below about 200 metres', lg2: 'About 200 to 700 metres', lg3: 'About 700 to 2,200 metres', lg4: 'About 2,200 to 4,800 metres', lg5: 'Above about 4,800 metres, often snow', lgRiver: 'River', lgPeak: 'Peak', lgPass: 'Mountain pass', lgLake: 'Lake', lgEnd: 'End point or other special place', lgYou: 'Where you are now',
+      help8: 'With a mouse or touch, press a river, a sign or any place on the map. When the map is made bigger, drag it to see other parts, and more names appear. Full screen is good for a projector.',
       zoomIn: 'Make the map bigger', zoomOut: 'Make the map smaller', hear: 'Hear the sound again', back: 'Back to the list',
       followTitle: 'Travel down this river', next: 'Next point', prev: 'Previous point', trip: 'Play the whole journey', tripStop: 'Pause the journey', tripGo: 'Continue the journey', paused: 'Journey paused.', speed: 'Speed of the journey', slow: 'Slow', normal: 'Normal', fast: 'Fast', readAgain: 'Read the details again', nearTitle: 'Places nearby', search: 'Search for a place', found: n => n ? `Places found: ${n}` : 'No place found', city: n => `City: ${n}`, from: (n, k, d) => `Nearest city ${n}. You are ${k} kilometres ${d} of it`, away: (k, d) => `${k} km ${d}`, dirs: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], gujarat: 'Gujarat Plain', midland: 'Midland of Kerala', listTitle: 'Places',
       political: 'India political map', ask: 'Ask a question or report a problem', more: 'More tools',
@@ -34,6 +36,8 @@
       soundOn: 'ശബ്ദം: ഓൺ', soundOff: 'ശബ്ദം: ഓഫ്', volume: 'ശബ്ദത്തിന്റെ അളവ്', speak: 'ഉറക്കെ വായിക്കുക (സ്ക്രീൻ റീഡർ ഉപയോഗിക്കാത്തവർക്ക്)', soundbox: 'ശബ്ദം', zoombox: 'മാപ്പിന്റെ വലിപ്പം',
       mapTitle: 'മാപ്പിലൂടെ സഞ്ചരിക്കാം', mapKeys: 'ആരോ കീകൾ: നീങ്ങാൻ. Space: എവിടെയാണെന്ന് അറിയാൻ. Enter: അടുത്തുള്ള സ്ഥലം തുറക്കാൻ. Escape: ശബ്ദം നിർത്താൻ.',
       north: 'വടക്കോട്ട്', south: 'തെക്കോട്ട്', east: 'കിഴക്കോട്ട്', west: 'പടിഞ്ഞാറോട്ട്', whereami: 'ഞാൻ എവിടെയാണ്?', movebox: 'മാപ്പിൽ നീങ്ങാൻ',
+      showNames: 'മാപ്പിൽ പേരുകൾ കാണിക്കുക', fullOn: 'മുഴുവൻ സ്ക്രീനിൽ കാണാം', fullOff: 'മുഴുവൻ സ്ക്രീൻ മാറ്റാം', legend: 'മാപ്പിലെ നിറങ്ങളും അടയാളങ്ങളും', lg1: 'ഏകദേശം 200 മീറ്ററിൽ താഴെ', lg2: 'ഏകദേശം 200 മുതൽ 700 മീറ്റർ വരെ', lg3: 'ഏകദേശം 700 മുതൽ 2,200 മീറ്റർ വരെ', lg4: 'ഏകദേശം 2,200 മുതൽ 4,800 മീറ്റർ വരെ', lg5: 'ഏകദേശം 4,800 മീറ്ററിന് മുകളിൽ, മിക്കതും മഞ്ഞുമൂടിയത്', lgRiver: 'നദി', lgPeak: 'കൊടുമുടി', lgPass: 'ചുരം', lgLake: 'തടാകം', lgEnd: 'അറ്റം അല്ലെങ്കിൽ മറ്റ് പ്രത്യേക സ്ഥലം', lgYou: 'ഇപ്പോൾ നിൽക്കുന്ന സ്ഥലം',
+      help8: 'മൗസോ ടച്ചോ ഉപയോഗിക്കുന്നവർക്ക് മാപ്പിലെ നദിയിലോ അടയാളത്തിലോ ഏതെങ്കിലും സ്ഥലത്തോ അമർത്താം. മാപ്പ് വലുതാക്കിയാൽ വലിച്ചുനീക്കി മറ്റു ഭാഗങ്ങൾ കാണാം, കൂടുതൽ പേരുകളും തെളിയും. പ്രൊജക്ടറിൽ കാണിക്കാൻ മുഴുവൻ സ്ക്രീൻ ഉപയോഗിക്കാം.',
       zoomIn: 'മാപ്പ് വലുതാക്കാം', zoomOut: 'മാപ്പ് ചെറുതാക്കാം', hear: 'ശബ്ദം വീണ്ടും കേൾക്കാം', back: 'പട്ടികയിലേക്ക് മടങ്ങാം',
       followTitle: 'ഈ നദിയോടൊപ്പം യാത്ര ചെയ്യാം', next: 'അടുത്ത സ്ഥലം', prev: 'മുൻ സ്ഥലം', trip: 'യാത്ര മുഴുവൻ കേൾക്കാം', tripStop: 'യാത്ര നിർത്തിവെക്കാം', tripGo: 'യാത്ര തുടരാം', paused: 'യാത്ര നിർത്തിവെച്ചു.', speed: 'യാത്രയുടെ വേഗം', slow: 'പതുക്കെ', normal: 'സാധാരണ', fast: 'വേഗത്തിൽ', readAgain: 'വിവരണം വീണ്ടും കേൾക്കാം', nearTitle: 'അടുത്തുള്ള സ്ഥലങ്ങൾ', search: 'സ്ഥലം തിരയാം', found: n => n ? `കിട്ടിയ സ്ഥലങ്ങൾ: ${n}` : 'ഒരു സ്ഥലവും കിട്ടിയില്ല', city: n => `നഗരം: ${n}`, from: (n, k, d) => `അടുത്ത നഗരം ${n}. അവിടെ നിന്ന് ${k} കിലോമീറ്റർ ${d}`, away: (k, d) => `${k} കിലോമീറ്റർ ${d}`, dirs: ['വടക്ക്', 'വടക്കുകിഴക്ക്', 'കിഴക്ക്', 'തെക്കുകിഴക്ക്', 'തെക്ക്', 'തെക്കുപടിഞ്ഞാറ്', 'പടിഞ്ഞാറ്', 'വടക്കുപടിഞ്ഞാറ്'], gujarat: 'ഗുജറാത്ത് സമതലം', midland: 'കേരളത്തിലെ ഇടനാട്', listTitle: 'സ്ഥലങ്ങൾ',
       political: 'ഇന്ത്യയുടെ രാഷ്ട്രീയ മാപ്പ്', ask: 'സംശയം ചോദിക്കാം / പ്രശ്നം അറിയിക്കാം', more: 'മറ്റു ടൂളുകൾ',
@@ -101,17 +105,72 @@
   const svg = $('svg'); $('relief').setAttribute('width', MAP.w); $('relief').setAttribute('height', MAP.h);
   $('border').setAttribute('d', INDIA_STATES.features.map(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map(q => q.map(r => path(r.map(XY), true)).join('')).join('')).join(''));
   for (const k in MAP.divisions) el('path', { id: 'div-' + k, 'fill-rule': 'evenodd', d: MAP.divisions[k].map(q => q.map(r => path(r, true)).join('')).join('') }, $('divs')).addEventListener('click', e => clickMap(e));
-  for (const k in MAP.rivers) el('path', { id: 'riv-' + k, d: path(MAP.rivers[k].map(XY)) }, $('rivers')).addEventListener('click', e => { e.stopPropagation(); choose(k); });
-  let zoom = 1, centre = [MAP.w / 2, MAP.h / 2], cur = [76.3, 10.6];
+  for (const k in MAP.rivers) el('path', { id: 'riv-' + k, d: path(MAP.rivers[k].map(XY)) }, $('rivers')).addEventListener('click', e => { e.stopPropagation(); if (!dragged) choose(k); });
+  let chosen = null, zoom = 1, centre = [MAP.w / 2, MAP.h / 2], cur = [76.3, 10.6];
   function view() {
     const w = MAP.w / zoom, h = MAP.h / zoom, x = Math.max(0, Math.min(MAP.w - w, centre[0] - w / 2)), y = Math.max(0, Math.min(MAP.h - h, centre[1] - h / 2));
-    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); $('cursor').setAttribute('r', 9 / Math.sqrt(zoom)); $('zout').disabled = zoom <= 1; $('zin').disabled = zoom >= 5;
+    svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); $('cursor').setAttribute('r', 9 / Math.sqrt(zoom)); $('zout').disabled = zoom <= 1; $('zin').disabled = zoom >= 5; $('map').classList.toggle('big', zoom > 1); redraw();
   }
   function drawCursor(show = true) { const [x, y] = XY(cur); $('cursor').setAttribute('cx', x); $('cursor').setAttribute('cy', y); $('cursor').style.display = show ? '' : 'none'; if (zoom > 1) { centre = [x, y]; view(); } }
+  // ---- names and signs for people who see the map ----
+  // Sizes are in screen pixels, so they stay readable on a phone and on a projector.
+  const unit = () => { const v = svg.viewBox.baseVal; return Math.min(svg.clientWidth / v.width, svg.clientHeight / v.height) || 1; };
+  const textSize = () => Math.max(11, Math.min(20, 7.5 + svg.clientHeight / 110));
+  const SIGN = { peak: 'M0 -8L8 6H-8Z', pass: 'M0 -8L8 0L0 8L-8 0Z', end: 'M-6 -6H6V6H-6Z' };
+  const signOf = p => p.group === 'peak' ? 'peak' : p.group === 'pass' ? 'pass' : p.group === 'water' && p.sound.lake ? 'lake' : p.group === 'island' && p.shape.r < .5 ? 'end' : '';
+  const signs = PLACES.filter(signOf).map(p => {
+    const g = el('g', {}, $('signs')), k = signOf(p); el('circle', { class: 'hit', r: 14 }, g); if (k === 'lake') el('circle', { class: k, r: 6.5 }, g); else el('path', { class: k, d: SIGN[k] }, g);
+    g.addEventListener('click', e => { e.stopPropagation(); if (!dragged) choose(p.id); }); return { p, g, at: XY(p.shape.at) };
+  });
+  // which names win when there is no room for all
+  const FIRST = ['arabiansea', 'bayofbengal', 'indianocean', 'deccan', 'ganga', 'brahmaputra', 'indus', 'godavari', 'krishna', 'narmada', 'kaveri', 'yamuna', 'mahanadi', 'himadri', 'westernghats', 'easternghats', 'desert', 'lakshadweep', 'andaman', 'nicobar', 'aravalli', 'vindhya', 'satpura', 'k2', 'kangchenjunga', 'anamudi', 'periyar', 'bharathapuzha', 'karakoram', 'purvanchal', 'kanyakumari', 'tapi', 'sutlej', 'malwa', 'chotanagpur', 'palakkadgap', 'nandadevi', 'chilika', 'meghalaya', 'konkan', 'malabar', 'coromandel', 'circar', 'sundarbans', 'rann'];
+  const rank = p => { const i = FIRST.indexOf(p.id); return i < 0 ? 100 : i; }, NAMED = PLACES.filter(p => p.group !== 'division' || p.id === 'desert').sort((a, b) => rank(a) - rank(b)), widths = {};
+  let waiting = 0, dragged = false;
+  function redraw() { if (!waiting) waiting = requestAnimationFrame(() => { waiting = 0; names(); }); }
+  function names() {
+    const u = unit(), v = svg.viewBox.baseVal, box = $('names'), fs = textSize() / u, taken = []; box.textContent = '';
+    const grow = Math.max(.75, Math.min(1.5, textSize() / 13)); for (const s of signs) s.g.setAttribute('transform', `translate(${s.at}) scale(${grow / u})`);
+    document.querySelectorAll('#mark text').forEach(sizeMark);
+    if (!$('shownames').checked) return;
+    const cx = v.x + v.width / 2, cy = v.y + v.height / 2, vw = svg.clientWidth / u / 2, vh = svg.clientHeight / u / 2, L = Math.max(0, cx - vw), R = Math.min(MAP.w, cx + vw), T = Math.max(0, cy - vh), B = Math.min(MAP.h, cy + vh), r = 8 * grow / u;
+    for (const s of signs) taken.push([s.at[0] - r, s.at[1] - r, s.at[0] + r, s.at[1] + r]);
+    document.querySelectorAll('#mark text').forEach(e => { const b = e.getBBox(); taken.push([b.x, b.y, b.x + b.width, b.y + b.height]); });
+    const free = b => b[0] >= L && b[2] <= R && b[1] >= T && b[3] <= B && !taken.some(k => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]);
+    document.querySelectorAll('#mark circle').forEach(e => { const b = e.getBBox(); if (b.width * u < 60) taken.push([b.x, b.y, b.x + b.width, b.y + b.height]); });
+    // fewer names on a small map; the rest appear when it is made bigger
+    const size = svg.clientHeight * zoom, most = size < 500 ? 24 : size < 900 ? FIRST.length : 999;
+    for (const p of NAMED) {
+      if (chosen && p.id === chosen.id || rank(p) >= most) continue;
+      const s = p.shape, text = p[lang].replace(/ \(.*\)/, ''), e = el('text', { class: p.group, 'font-size': fs, 'stroke-width': fs * .26 }, box); e.textContent = text;
+      const key = lang + p.id, w = (widths[key] = widths[key] || e.getComputedTextLength() / fs) * fs, h = fs * 1.25, g = fs * .35;
+      const lines = s.river ? [MAP.rivers[s.river]] : s.lines || (s.line ? [s.line] : null), spots = [];
+      if (lines) for (const f of [.5, .4, .6, .3, .7, .2, .8]) for (const l of lines) { const [x, y] = XY(l[Math.round((l.length - 1) * f)]); if (s.river) spots.push([x + g, y - h / 2], [x - w - g, y - h / 2], [x - w / 2, y - h - g], [x - w / 2, y + g]); else spots.push([x - w / 2, y - h / 2], [x - w / 2, y - h], [x - w / 2, y]); }
+      else {
+        const [x, y] = XY(s.at || anchor(p));
+        if (signOf(p)) spots.push([x + r + g, y - h / 2], [x - r - g - w, y - h / 2], [x - w / 2, y - r - h], [x - w / 2, y + r]);
+        else for (const d of [0, -1.2, 1.2, -2.4, 2.4]) for (const c of [.5, .2, .8]) spots.push([zoom > 1 ? x - w * c : Math.max(L + g, Math.min(R - w - g, x - w * c)), y - h / 2 + d * h]);
+      }
+      const hit = spots.find(([x, y]) => free([x, y, x + w, y + h])); if (!hit) { e.remove(); continue; }
+      e.setAttribute('x', hit[0]); e.setAttribute('y', hit[1] + h * .76); taken.push([hit[0] - g * 1.5, hit[1], hit[0] + w + g * 1.5, hit[1] + h]);
+    }
+  }
+  function sizeMark(e) { const fs = textSize() * 1.35 / unit(); e.setAttribute('font-size', fs); e.setAttribute('stroke-width', fs * .24); const half = e.getComputedTextLength() / 2 + fs * .3; e.setAttribute('x', Math.max(half, Math.min(MAP.w - half, +e.dataset.x))); e.setAttribute('y', Math.max(fs * 1.2, +e.dataset.y)); }
+  if (window.ResizeObserver) new ResizeObserver(redraw).observe($('map')); else addEventListener('resize', redraw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+  // The map stays in view while the list is scrolled. If the box is taller than the window, let its lower buttons scroll into view.
+  const stick = () => { $('mapbox').style.top = Math.min(10, innerHeight - $('mapbox').offsetHeight - 10) + 'px'; };
+  if (window.ResizeObserver) new ResizeObserver(stick).observe($('mapbox')); addEventListener('resize', stick);
+  // drag the enlarged map with a mouse or a finger
+  let grab = null;
+  $('map').addEventListener('pointerdown', e => { dragged = false; if (zoom > 1 && e.isPrimary && !e.button) grab = { x: e.clientX, y: e.clientY, c: middle(), u: unit() }; });
+  function middle() { const v = svg.viewBox.baseVal; return [v.x + v.width / 2, v.y + v.height / 2]; }
+  addEventListener('pointermove', e => { if (!grab || !e.isPrimary) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y; if (!dragged && Math.hypot(dx, dy) < 6) return; dragged = true; centre = [grab.c[0] - dx / grab.u, grab.c[1] - dy / grab.u]; view(); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { grab = null; });
+
   const anchor = p => { const s = p.shape; if (s.river) { const r = MAP.rivers[s.river]; return r[r.length >> 1]; } if (s.line || s.lines) { const l = s.line || s.lines[0]; return l[l.length >> 1]; } if (s.start) return s.start; if (s.at) return s.at; return { himalaya: [79, 31], plains: [80.5, 26.9], desert: [72, 26.7], plateau: [77.5, 18.5], coast: [80, 14], islands: [92.72, 11.65] }[s.div]; };
   function mark(p) {
     const m = $('mark'); m.textContent = ''; document.querySelectorAll('#divs .on, #rivers .on').forEach(e => e.classList.remove('on')); document.querySelectorAll('.halo').forEach(e => e.remove()); $('divs').classList.remove('dim');
-    if (!p) return; const s = p.shape;
+    redraw(); if (!p) return; const s = p.shape;
     if (s.div) { $('div-' + s.div).classList.add('on'); $('divs').classList.add('dim'); }
     if (s.river) { const r = $('riv-' + s.river), h = el('path', { class: 'halo', d: r.getAttribute('d') }); $('rivers').append(h, r); r.classList.add('on'); }
     (s.lines || (s.line ? [s.line] : [])).forEach(l => el('path', { d: path(l.map(XY)) }, m));
@@ -119,7 +178,7 @@
     if (s.at) el('circle', { cx: X(s.at[0]), cy: Y(s.at[1]), r: Math.max(13, s.r * K) }, m);
     const a = XY(anchor(p)); if (zoom > 1) { centre = a; view(); }
     if (s.at) name(p[lang], X(s.at[0]), Y(s.at[1]) - Math.max(22, s.r * K + 10)); else if (!s.spots) name(p[lang], a[0], a[1] - 18);
-    function name(text, x, y) { const label = el('text', { y: Math.max(40, y), 'font-size': 30 / Math.sqrt(zoom) }, m); label.textContent = text; const half = label.getComputedTextLength() / 2 + 12; label.setAttribute('x', Math.max(half, Math.min(MAP.w - half, x))); }
+    function name(text, x, y) { const label = el('text', { 'data-x': x, 'data-y': y }, m); label.textContent = text; sizeMark(label); }
   }
 
   // ---------- speech ----------
@@ -180,12 +239,12 @@
   $('map').addEventListener('blur', () => { if (!trip) S.stop(.6); });
   let clicking = false;
   $('map').addEventListener('focus', () => { if (clicking) return; last = {}; setTimeout(() => { if (document.activeElement === $('map')) tell(describe(look(cur), true)); }, 350); });
-  function clickMap(e) { const r = svg.createSVGPoint(); r.x = e.clientX; r.y = e.clientY; const q = r.matrixTransform(svg.getScreenCTM().inverse()); const lon = q.x / K + MAP.lon0, lat = (Math.atan(Math.exp((top - q.y / K) * Math.PI / 180)) - Math.PI / 4) * 360 / Math.PI; endTrip(); clicking = true; $('map').focus({ preventScroll: true }); clicking = false; moveTo([lon, lat], true); }
-  svg.addEventListener('click', e => { if (!e.target.closest('#divs, #rivers')) clickMap(e); });
+  function clickMap(e) { if (dragged) return; const r = svg.createSVGPoint(); r.x = e.clientX; r.y = e.clientY; const q = r.matrixTransform(svg.getScreenCTM().inverse()); const lon = q.x / K + MAP.lon0, lat = (Math.atan(Math.exp((top - q.y / K) * Math.PI / 180)) - Math.PI / 4) * 360 / Math.PI; endTrip(); clicking = true; $('map').focus({ preventScroll: true }); clicking = false; moveTo([lon, lat], true); }
+  svg.addEventListener('click', e => { if (!e.target.closest('#divs, #rivers, #signs')) clickMap(e); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { endTrip(); S.stop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); } });
 
   // ---------- choosing a place ----------
-  let chosen = null, at = -1, trip = null;
+  let at = -1, trip = null;
   function hear(p) { if (p.shape.river) S.play(S.water(riverSize(p.id, .45)), pan(anchor(p)[0]) * .5, 14); else S.play(p.sound, pan(anchor(p)[0]) * .6, 14); }
   function fill() {
     const p = chosen; if (!p) return; $('dname').textContent = p[lang]; $('dtext').textContent = p['d_' + lang]; $('follow').hidden = !p.shape.river;
@@ -253,7 +312,7 @@
   $('search').addEventListener('input', () => filter(true));
   $('search').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && $('search').value.trim()) { const b = document.querySelector('#groups li:not([hidden]) button'); clearTimeout(finding); if (b) b.click(); } });
   function words() {
-    html.lang = lang; document.title = t('title'); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+    html.lang = lang; $('full').textContent = t(document.fullscreenElement ? 'fullOff' : 'fullOn'); document.title = t('title'); document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     $('lang').textContent = t('other'); $('lang').lang = lang === 'ml' ? 'en' : 'ml'; $('soundbox').setAttribute('aria-label', t('soundbox')); $('zoombox').setAttribute('aria-label', t('zoombox')); $('movebox').setAttribute('aria-label', t('movebox'));
     $('sound').textContent = t(S.isOn() ? 'soundOn' : 'soundOff'); tripWord(); $('status').textContent = ''; $('fstatus').textContent = ''; build(); fill(); filter();
   }
@@ -267,5 +326,8 @@
   function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   try { if (localStorage.getItem('physicalMapSound') === 'off') S.setOn(false); const v = localStorage.getItem('physicalMapVolume'); if (v) { $('volume').value = v; S.setVolume(v / 100); } } catch (e) {}
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  $('shownames').addEventListener('change', e => { keep('physicalMapNames', e.target.checked ? 'on' : 'off'); redraw(); });
+  try { if (localStorage.getItem('physicalMapNames') === 'off') $('shownames').checked = false; } catch (e) {}
+  if (document.fullscreenEnabled) { $('full').hidden = false; $('full').addEventListener('click', () => { const r = document.fullscreenElement ? document.exitFullscreen() : $('screen').requestFullscreen(); if (r && r.catch) r.catch(() => {}); }); document.addEventListener('fullscreenchange', () => { $('full').textContent = t(document.fullscreenElement ? 'fullOff' : 'fullOn'); redraw(); }); }
   view(); drawCursor(false); words();
 })();

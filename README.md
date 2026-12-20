@@ -17,3 +17,5 @@ Open it: https://hamsajaisal.com/india-physical-map/
 - Heights: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), see their [attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Rivers: [Natural Earth](https://www.naturalearthdata.com/), public domain. The Sabarmati, Luni, Damodar, upper Mahanadi, Periyar, Bharathapuzha and Pamba are drawn by hand and are approximate.
 - The outlines of the physical divisions and the lines of the mountain ranges are approximate.
+
+For people who see the map, it shows names, signs for peaks, passes and lakes, and a colour key. It can be made bigger, dragged, and shown on the full screen.

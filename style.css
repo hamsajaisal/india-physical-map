@@ -28,12 +28,38 @@ button[aria-pressed="true"], #next, #dread { background: var(--brand); color: va
 input[type="range"] { width: 140px; accent-color: var(--brand); }
 input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand); }
 .cols { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } #mapbox { position: sticky; top: 10px; } #map { height: min(calc(100vh - 210px), 900px); min-height: 380px; } }
+@media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } #mapbox { position: sticky; top: 10px; } #map { height: min(calc(100vh - 300px), 900px); min-height: 380px; } }
 #mapkeys { margin: 0 0 8px; color: var(--soft); font-size: .98rem; }
 #map { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #9cc6da; }
 #svg { display: block; width: 100%; height: 100%; }
 #status { min-height: 3.4em; margin: 8px 0; font-weight: 600; }
 .zoom, .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.zoom { align-items: center; }
+.check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+#legend { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px; }
+#legend summary { font-weight: 700; cursor: pointer; }
+#legend ul { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; gap: 6px 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+#legend li { display: flex; gap: 10px; align-items: center; }
+#legend i, #legend svg { flex: none; width: 28px; height: 24px; }
+#legend i { border: 1px solid #555; border-radius: 4px; }
+#legend svg { background: #cfe0c0; border-radius: 4px; }
+#names { pointer-events: none; }
+#names text { font-weight: 600; fill: #1a1a1a; stroke: #fff; stroke-opacity: .88; stroke-linejoin: round; paint-order: stroke; }
+#names .water, #names .himriver, #names .penriver, #names .keralariver { fill: #0b3d91; font-style: italic; }
+#names .range { fill: #5b2c06; }
+#names .plateau, #names .coast { fill: #3d3d3d; }
+#signs > g { cursor: pointer; }
+#signs path, #signs circle { stroke: #fff; stroke-width: 1.5; }
+#signs .hit { fill: transparent; stroke: none; }
+#signs .peak { fill: #111; }
+#signs .pass { fill: #7a1fa2; }
+#signs .lake { fill: #1e88e5; }
+#signs .end { fill: #b23c00; }
+#map.big { touch-action: none; cursor: grab; }
+#screen:fullscreen { background: var(--bg); padding: 12px 16px; overflow: auto; }
+#screen:fullscreen h2#maphead, #screen:fullscreen #mapkeys { display: none; }
+#screen:fullscreen #map { height: calc(100vh - 230px); min-height: 240px; }
+@media (min-width: 900px) { #screen:fullscreen { grid-template-columns: minmax(0, 2.1fr) minmax(300px, 1fr); } #screen:fullscreen #map { height: calc(100vh - 190px); max-height: none; } #screen:fullscreen #status { min-height: 1.8em; font-size: 1.25rem; } #screen:fullscreen .side { font-size: 1.15rem; } #screen:fullscreen #movebox { display: none; } }
 #movebox { margin-bottom: 10px; }
 #detail { background: var(--card); border: 2px solid var(--brand); border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; }
 #dtext { margin: 0 0 14px; }
@@ -59,6 +85,6 @@ input[type="search"] { width: 100%; max-width: 420px; }
 #rivers .halo { stroke: #ffe066; stroke-width: 14; stroke-opacity: .9; }
 #mark path { fill: none; stroke: #c2185b; stroke-width: 10; stroke-opacity: .8; stroke-linecap: round; stroke-linejoin: round; }
 #mark circle { fill: #e11d74; fill-opacity: .35; stroke: #8f0b46; stroke-width: 4; }
-#mark text { font-weight: 700; fill: #111; stroke: #fff; stroke-width: 5; paint-order: stroke; text-anchor: middle; }
+#mark text { font-weight: 700; fill: #111; stroke: #fff; paint-order: stroke; text-anchor: middle; }
 #cursor { fill: #d32f2f; stroke: #fff; stroke-width: 3; }
 @media (forced-colors: active) { button, #detail, #map { border: 1px solid CanvasText; } }
