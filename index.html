@@ -10,7 +10,7 @@
 <meta property="og:description" content="Rivers, mountains, plains and coasts of India, with nature sounds. In Malayalam and English.">
 <meta property="og:image" content="https://hamsajaisal.com/assets/share.png">
 <link rel="icon" href="https://hamsajaisal.com/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#lists" data-t="skip"></a>
@@ -26,9 +26,11 @@
   <details id="help">
     <summary data-t="helpTitle"></summary>
     <ul>
-      <li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="help5"></li>
+      <li data-t="help1"></li><li data-t="help2"></li><li data-t="help3"></li><li data-t="help4"></li><li data-t="help5"></li><li data-t="help6"></li><li data-t="help7"></li>
     </ul>
   </details>
+
+  <noscript><p>This map needs JavaScript. <span lang="ml">ഈ മാപ്പ് പ്രവർത്തിക്കാൻ JavaScript ഓണാക്കണം.</span></p></noscript>
 
   <div class="tools" role="group" id="soundbox">
     <button type="button" id="sound"></button>
@@ -42,7 +44,7 @@
       <p id="mapkeys" data-t="mapKeys"></p>
       <div id="map" tabindex="0" role="application" aria-labelledby="maphead" aria-describedby="mapkeys">
         <svg id="svg" aria-hidden="true" focusable="false">
-          <image id="relief" href="relief.webp" x="0" y="0" preserveAspectRatio="none"/>
+          <image id="relief" href="relief.webp?v=3" x="0" y="0" preserveAspectRatio="none"/>
           <path id="border"/><g id="divs"></g><g id="rivers"></g><g id="mark"></g><circle id="cursor" r="9"/>
         </svg>
       </div>
@@ -65,6 +67,7 @@
         <h2 id="dname" tabindex="-1"></h2>
         <p id="dtext"></p>
         <div class="row">
+          <button type="button" id="dread" data-t="readAgain"></button>
           <button type="button" id="dsound" data-t="hear"></button>
           <button type="button" id="back" data-t="back"></button>
         </div>
@@ -75,11 +78,18 @@
             <button type="button" id="prev" data-t="prev"></button>
             <button type="button" id="trip"></button>
           </div>
+          <p><label><span data-t="speed"></span> <select id="speed"><option value="10000" data-t="slow"></option><option value="6500" data-t="normal" selected></option><option value="4000" data-t="fast"></option></select></label></p>
           <p id="fstatus"></p>
+        </div>
+        <div id="nearbox" hidden>
+          <h3 data-t="nearTitle"></h3>
+          <ul id="nearlist" role="list"></ul>
         </div>
       </section>
       <section id="lists" aria-labelledby="listhead" tabindex="-1">
         <h2 id="listhead" data-t="listTitle"></h2>
+        <p class="find"><label for="search" data-t="search"></label> <input type="search" id="search" autocomplete="off" spellcheck="false"></p>
+        <p id="found"></p>
         <div id="groups"></div>
       </section>
     </div>
@@ -94,10 +104,10 @@
   <p data-t="approx"></p>
 </footer>
 
-<script src="india-states.js"></script>
-<script src="map-data.js"></script>
-<script src="content.js?v=2"></script>
-<script src="sound.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="india-states.js?v=3"></script>
+<script src="map-data.js?v=3"></script>
+<script src="content.js?v=3"></script>
+<script src="sound.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -56,10 +56,10 @@ const polysOf = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
   }
   await sharp(img, { raw: { width: PW, height: PH, channels: 3 } }).webp({ quality: 82 }).toFile(path.join(OUT, 'relief.webp'));
 
-  // ---- average heights on a 0.2 degree grid (0 = sea) ----
-  const gw = Math.round((LON1 - LON0) / .2), gh = Math.round((LAT1 - LAT0) / .2), grid = Buffer.alloc(gw * gh);
+  // ---- average heights on a 0.1 degree grid (0 = sea) ----
+  const gw = Math.round((LON1 - LON0) / .1), gh = Math.round((LAT1 - LAT0) / .1), grid = Buffer.alloc(gw * gh);
   for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-    const x0 = Math.round(tpx(LON0 + i * .2)), x1 = Math.round(tpx(LON0 + (i + 1) * .2)), y0 = Math.round(tpy(LAT1 - j * .2)), y1 = Math.round(tpy(LAT1 - (j + 1) * .2));
+    const x0 = Math.round(tpx(LON0 + i * .1)), x1 = Math.round(tpx(LON0 + (i + 1) * .1)), y0 = Math.round(tpy(LAT1 - j * .1)), y1 = Math.round(tpy(LAT1 - (j + 1) * .1));
     let s = 0, n = 0, sea = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const h = el(x, y); n++; if (h <= 0) sea++; else s += h; }
     grid[j * gw + i] = sea > n / 2 ? 0 : Math.max(1, Math.min(255, Math.round(1 + 254 * Math.sqrt(s / Math.max(1, n - sea) / 8848))));
   }
@@ -76,7 +76,7 @@ const polysOf = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
   for (let h = 0; h < q.length; h++) { const c = q[h], i = c % qw, j = c / qw | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = i + a, y = j + b; if (x < 0 || y < 0 || x >= qw || y >= qh) continue; if (dist[y * qw + x] > 1e8) { dist[y * qw + x] = dist[c] + 1; q.push(y * qw + x); } } }
   const cls = (lo, la, h, d) => { // d in km
     if (lo > 91.5 && la < 14.5 || lo < 74.2 && la < 13) return 'islands';
-    if (la > interp(foot, lo)) return 'himalaya';
+    if (la > interp(foot, lo) || lo > 91.5 && lo < 96 && la > interp(foot, lo) - .5 && h > 200 && la > 26.75) return 'himalaya';
     if (lo > 91 && la < 24.9 && !(lo > 92.3 && lo < 93.05 && la > 24.5) || la >= 24.9 && lo > interp(nehills, la)) return 'himalaya';
     if (lo > 89.75 && la > 25.05 && la < 26.6 && (h > 110 && la < 26.1 || lo > 92.4 && la < 26.5 && h > 110)) return 'plateau';
     if (lo > 87 && la > 24.3) return 'plains';
@@ -121,22 +121,25 @@ const polysOf = g => g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
     jhelum: route(['Jhelum'], [75.4, 33.4], [72.1, 31.2]), chenab: route(['Chenab'], [77.4, 32.3], [70.6, 29]),
     ravi: route(['Ravi'], [76.8, 32.3], [71.8, 30.6]), beas: route(['Beas'], [77.2, 32.3], [75, 31.2]), sutlej: route(['Sutlej'], [81.4, 30.8], [71, 29.4]),
     yamuna: route(['Yamuna'], [78.3, 30.9], [81.9, 25.4]), chambal: route(['Chambal'], [75.7, 22.5], [79.2, 26.5]), son: route(['Son'], [82, 22.7], [84.9, 25.7]),
-    ghaghara: route(['Ghäghara'], [80.9, 30.6], [84.7, 25.7]), gandak: route(['Gandak'], [84, 29.2], [85.2, 25.6]), kosi: route(['Sapt'], [85.8, 28.6], [87.8, 25.2]), teesta: route(['Tista'], [88.6, 27.7], [89.7, 25.4]),
+    ghaghara: route(['Ghäghara'], [80.9, 30.6], [84.7, 25.7]), gandak: route(['Gandak'], [84, 29.2], [85.2, 25.6]), kosi: [...route(['Sapt'], [85.8, 28.6], [87.8, 25.2]).filter((c, i, a) => a.slice(0, i + 1).every(q => q[1] > 25.8 || q[0] < 86)), [87.05, 25.55], [87.25, 25.41]], teesta: route(['Tista'], [88.6, 27.7], [89.7, 25.4]),
     narmada: [...route(['Narmada'], [81.6, 22.8], [73.1, 21.8]), [72.85, 21.68], [72.6, 21.65]], tapi: route(['Tapi'], [78.1, 21.7], [72.7, 21.1]),
-    mahanadi: [...route(['Mahäna Nadï'], [80.6, 20.6], [86.2, 20.1]), [86.65, 20.28]],
+    // Natural Earth follows the Shivnath tributary at the start, so the upper part from Sihawa is drawn by hand
+    mahanadi: [[81.93, 20.3], [81.7, 20.33], [81.5, 20.45], [81.56, 20.62], [81.68, 20.85], [81.88, 20.97], [82.1, 21.2], [82.18, 21.36], [82.42, 21.55], [82.6, 21.72], [82.95, 21.73], ...route(['Mahäna Nadï'], [83.3, 21.7], [86.2, 20.1]), [86.65, 20.28]],
     godavari: route(['Godävari'], [73.7, 20], [82.3, 16.7]), krishna: route(['Krishna'], [73.8, 18], [80.9, 16]), tungabhadra: route(['Tungabhadra'], [75.3, 13.2], [78.2, 16]),
     kaveri: route(['Cauvery'], [75.7, 12.3], [79.8, 10.9]), pennar: route(['Penner'], [77.6, 13.4], [80.1, 14.6]), mahi: route(['Mahi'], [75, 22.7], [72.9, 22.3]),
+    betwa: route(['Betwa'], [77.3, 23.2], [80.2, 25.9]), bhima: route(['Bhima'], [73.7, 19], [77.3, 16.4]),
     // not in Natural Earth: drawn by hand, approximate
     sabarmati: [[73.3, 24.6], [73.15, 24.15], [72.95, 23.7], [72.7, 23.3], [72.58, 23.02], [72.45, 22.65], [72.35, 22.3]],
     luni: [[74.55, 26.45], [74.1, 26.3], [73.6, 26.2], [73, 26.05], [72.4, 25.85], [72.05, 25.6], [71.75, 25.1], [71.4, 24.75], [71.1, 24.5]],
     bharathapuzha: [[77.1, 10.45], [77, 10.62], [76.8, 10.72], [76.65, 10.77], [76.4, 10.76], [76.2, 10.78], [76.03, 10.85], [75.92, 10.79]],
     periyar: [[77.28, 9.28], [77.18, 9.5], [76.98, 9.8], [76.95, 9.95], [76.75, 10.1], [76.55, 10.13], [76.35, 10.11], [76.2, 10.18]],
+    damodar: [[84.65, 23.6], [85.1, 23.65], [85.52, 23.62], [85.9, 23.72], [86.15, 23.76], [86.5, 23.7], [86.75, 23.67], [87, 23.6], [87.3, 23.47], [87.6, 23.32], [87.87, 23.2], [88, 23.03], [87.98, 22.8], [88, 22.58], [88.08, 22.35]],
     pamba: [[77.12, 9.43], [77, 9.4], [76.85, 9.36], [76.7, 9.34], [76.55, 9.3], [76.45, 9.4], [76.37, 9.52]],
   };
   const RIV = {}; for (const k in R) { const pts = simp(R[k], .015); RIV[k] = pts.map(c => c.map(v => +v.toFixed(3))); console.log(k, pts.length, R[k].slice(1).reduce((m, c, i) => Math.max(m, Math.hypot(c[0] - R[k][i][0], c[1] - R[k][i][1])), 0).toFixed(2)); }
 
   fs.writeFileSync(path.join(OUT, 'map-data.js'), `// Made by tools/build-map.js. Do not edit by hand.
-// Heights: Terrain Tiles on AWS (SRTM, ETOPO1 and others). Rivers: Natural Earth (public domain); Sabarmati, Luni and the Kerala rivers are drawn by hand.
+// Heights: Terrain Tiles on AWS (SRTM, ETOPO1 and others). Rivers: Natural Earth (public domain); Sabarmati, Luni, Damodar, the Kerala rivers and the upper Mahanadi are drawn by hand.
 // Division outlines are approximate, made by simple rules from the heights.
-const MAP = ${JSON.stringify({ w: W, h: H, lon0: LON0, lon1: LON1, lat0: LAT0, lat1: LAT1, gw, gh, step: .2, heights: grid.toString('base64'), divisions: DIV, rivers: RIV })};\n`);
+const MAP = ${JSON.stringify({ w: W, h: H, lon0: LON0, lon1: LON1, lat0: LAT0, lat1: LAT1, gw, gh, step: .1, heights: grid.toString('base64'), divisions: DIV, rivers: RIV })};\n`);
 })();

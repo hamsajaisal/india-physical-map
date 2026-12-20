@@ -19,7 +19,7 @@ main { padding-top: 0; }
 footer { color: var(--soft); font-size: .95rem; border-top: 1px solid var(--line); margin-top: 24px; }
 button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 2px solid var(--brand); background: transparent; color: var(--brand); cursor: pointer; }
 button:hover { background: color-mix(in srgb, var(--brand) 14%, transparent); }
-button[aria-pressed="true"], #next, #dsound { background: var(--brand); color: var(--brand-ink); }
+button[aria-pressed="true"], #next, #dread { background: var(--brand); color: var(--brand-ink); }
 #lang { flex: none; }
 #help { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; }
 #help summary { font-weight: 700; cursor: pointer; }
@@ -38,6 +38,13 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand); 
 #detail { background: var(--card); border: 2px solid var(--brand); border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; }
 #dtext { margin: 0 0 14px; }
 #fstatus { font-weight: 600; min-height: 1.7em; margin: 12px 0 0; }
+.find { margin: 0; }
+.find label { display: block; font-weight: 600; }
+input[type="search"], select { font: inherit; min-height: 44px; padding: 6px 12px; border: 2px solid var(--brand); border-radius: 10px; background: var(--card); color: var(--ink); }
+input[type="search"] { width: 100%; max-width: 420px; }
+#found { margin: 6px 0 0; color: var(--soft); min-height: 1.7em; }
+#nearlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+#nearlist button { text-align: start; }
 #groups h3 { margin-top: 16px; }
 #groups ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 #groups button { font-weight: 500; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
